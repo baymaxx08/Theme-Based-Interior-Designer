@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Sofa Rotation</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      perspective: 1000px;
+    }
+
+    .sofa-wrapper {
+      width: 400px;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      transform-style: preserve-3d;
+    }
+  </style>
+</head>
+<body>
+  <div class="sofa-wrapper" id="sofa">
+    <img src="static/sofa1.png" alt="Sofa Image">
+  </div>
+
+  <script>
+    const sofa = document.getElementById('sofa');
+    let rotateY = 0;
+
+    function updateRotation() {
+      sofa.style.transform = `rotateY(${rotateY}deg)`;
+    }
+
+    // Keyboard control
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        rotateY += 5;
+      } else if (e.key === 'ArrowLeft') {
+        rotateY -= 5;
+      }
+      updateRotation();
+    });
+
+    // Mouse drag control
+    let isDragging = false;
+    let lastX = 0;
+
+    document.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (isDragging) {
+        const deltaX = e.clientX - lastX;
+        rotateY += deltaX * 0.5;
+        lastX = e.clientX;
+        updateRotation();
+      }
+    });
+  </script>
+</body>
+</html>

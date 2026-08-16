@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Pillow
+numpy
+torch
+transformers
+opencv-python
+Werkzeug
+diffusers
+torchvision
